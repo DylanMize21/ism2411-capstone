@@ -114,3 +114,33 @@ print(df["product_category"].value_counts())
 
 print("\nCleaned quantity statistics:")
 print(df["quantity_sold"].describe())
+
+# 3. ---DERIVED COLUMNS---
+
+# Calculate revenue
+df["revenue"] = df["unit_price"] * df["quantity_sold"]
+df["month"] = df["order_date"].dt.month
+df["quarter"] = df["order_date"].dt.quarter
+
+print("\nDerived columns:")
+print(df.head())
+
+print("\nDataset shape:", df.shape)
+
+# This code makes three new columns in the dataset revenue, month, and quarter. 
+# revenue calculates the revenue from each transaction. Month allows us to look at the monthly sales. 
+# Quarter shows comparisons between quarterly proformances.
+# This also removed the value of 9999 from the quantity_sold column, which was an outlier.
+
+# 4. ---DESCRIPTIVE SUMMARY---
+
+print("\nDescriptive stats (clean):")
+print(df.describe())
+
+print("\nRevenue by region:")
+print(df.groupby("region")["revenue"].sum().sort_values(ascending=False))
+
+# This code uses df.describe to show the statistics of my cleaned dataset. 
+# groupby("region") groups transactions by region.
+# .sum() calcualtes the total revenue for each region.
+# .sort_values(ascending=False) sorts the regions from highest to lowest revenue.
