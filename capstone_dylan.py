@@ -184,4 +184,100 @@ plt.close()
 # Findning: Electronics generates the most revenue, followed by furniture and appliances. 
 # $814,954.27 accounting for approximately 40% of total revenue.
 # total revenue. Electronics genreated more than twice.
-# The revenue of furniture, the second highest catagory. 
+# The revenue of furniture, the second highest catagory.
+
+ # ---Business Question 2: Which region generates the most revenue?---
+
+ # Group transactions by region and calculate total
+# revenue to compare regional sales performance.
+region_revenue = (
+    df.groupby("region")["revenue"]
+    .sum()
+    .sort_values(ascending=False)
+)
+
+# Display regional revenue from highest to lowest.
+print("\nRevenue by region:")
+print(region_revenue.round(2))
+
+# Create a bar chart to make it easier to compare
+# revenue across different regions.
+plt.figure(figsize=(10, 6))
+
+sns.barplot(
+    x=region_revenue.index,
+    y=region_revenue.values,
+    color="seagreen"
+)
+
+# Add a title and labels to explain the chart.
+plt.title("Total Revenue by Region")
+plt.xlabel("Region")
+plt.ylabel("Revenue ($)")
+
+# Format the revenue axis and prevent overlapping labels.
+plt.ticklabel_format(style="plain", axis="y")
+plt.tight_layout()
+
+# Save the chart for the final capstone report.
+plt.savefig("charts/region_revenue.png", dpi=150)
+plt.close()
+
+# Finding:
+# The South generated the most revenue at $612,368.57,
+# accounting for approximately 30.7% of total revenue.
+# The South generated 75.5% more revenue than the East,
+# which was the lowest-performing known region.
+
+# The unknown region in the chart is to account for all the revenue that was missing a region value. This is to make sure that the revenue is still included in the analysis and not assigned to a false region.
+
+# ---Business Question 3: How does monthly revenue change throughout 2025?---
+
+# Group transactions by month and calculate total revenue
+# to identify sales trends throughout the year.
+monthly_revenue = (
+    df.groupby("month")["revenue"]
+    .sum()
+    .sort_index()
+)
+
+# Display total revenue for each month.
+print("\nMonthly revenue:")
+print(monthly_revenue.round(2))
+
+# Create a line chart because it helps visualize
+# changes in revenue over time.
+plt.figure(figsize=(10, 6))
+
+plt.plot(
+    monthly_revenue.index,
+    monthly_revenue.values,
+    marker="o",
+    color="steelblue"
+)
+
+# Add a title and labels to explain the chart.
+plt.title("Monthly Revenue Trends in 2025")
+plt.xlabel("Month")
+plt.ylabel("Revenue ($)")
+
+# Replace month numbers with abbreviated month names
+# to make the chart easier to understand.
+plt.xticks(
+    range(1, 13),
+    ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+     "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+)
+
+# Format the revenue axis and add gridlines
+# to make monthly comparisons easier.
+plt.ticklabel_format(style="plain", axis="y")
+plt.grid(alpha=0.3)
+plt.tight_layout()
+
+# Save the chart for the final capstone report.
+plt.savefig("charts/monthly_revenue.png", dpi=150)
+plt.close()
+
+# Finding:
+# To be completed after reviewing monthly revenue.
