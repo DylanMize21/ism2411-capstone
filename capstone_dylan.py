@@ -1,85 +1,106 @@
-"""
-ISM2411 Capstone — Retail Store Sales Analysis
-Author: Dylan Mize
-Date: December 2026
-"""
+# ISM2411 Capstone Project
+# Title: Retail Store Sales Analysis
+# Author: Dylan Mize
+# Date: December 6, 2026
+
+# Business Questions:
+# 1. Which product category generates the most revenue?
+# 2. Which region generates the most revenue?
+# 3. How does monthly revenue change throughout 2025?
+
+# AI Disclosure:
+# ChatGPT was used to assist with writing, organizing,
+# debugging, and understanding the Python code.
 
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-
-# --Step 1: Load data--
+import os
 
 DATA_FILE = "data/capstone_retail.csv"
+
+os.makedirs("charts", exist_ok=True)
+
+
+
+# 1. ---LOAD---
 
 df = pd.read_csv(DATA_FILE)
 
 print("Raw shape:", df.shape)
-
 print(df.head())
 
 print("\nDataset information:")
 df.info()
 
 print("\nMissing values:")
-print(df.isnull().sum())
+print(df.isna().sum())
 
 print("\nDescriptive statistics:")
 print(df.describe())
 
-# --Step 2: Data Cleaning--
+
+# 2. ---CLEAN---
 
 # Standardize column names
-df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_")
+df.columns = (
+    df.columns.str.strip()
+    .str.lower()
+    .str.replace(" ", "_")
+)
 
-# Check missing values
-print("\nMissing values before cleaning:")
-print(df.isna().sum())
+# Remove missing order dates
+df = df.dropna(subset=["order_date"])
 
-# Check duplicate rows
-print("\nDuplicate rows:")
-print(df.duplicated().sum())
-
-# Inspect unit price formatting
-print("\nUnit price examples:")
-print(df["unit_price"].head(10))
-
-# I have found using this code that there are missing order dates, many missing regions, missing quantities, duplicate rows. dollar signs in prices, zero quantities and extreme quantity of 9,999.
-
-# --Now I will clean the code below--
-
-# Remove duplicate rows
-df = df.drop_duplicates()
-
-# Convert order date to datetime
+# Convert order dates to datetime
 df["order_date"] = pd.to_datetime(
     df["order_date"], errors="coerce"
 )
 
-# Convert unit price to numeric
+df = df.dropna(subset=["order_date"])
+
+# Clean unit prices
+df["unit_price"] = (
+    df["unit_price"]
+    .str.replace("$", "", regex=False)
+    .str.replace(",", "", regex=False)
+)
+
 df["unit_price"] = pd.to_numeric(
-    df["unit_price"].str.replace("$", "", regex=False)
-    .str.replace(",", "", regex=False),
-    errors="coerce"
+    df["unit_price"], errors="coerce"
+)
+
+# Remove missing and negative prices
+df = df.dropna(subset=["unit_price"])
+df = df[df["unit_price"] >= 0]
+
+# Remove extreme quantity outliers
+df = df[df["quantity_sold"] != 9999]
+
+# Fill missing quantities with the median
+median_quantity = df["quantity_sold"].median()
+
+df["quantity_sold"] = df["quantity_sold"].fillna(
+    median_quantity
 )
 
 # Fill missing regions
 df["region"] = df["region"].fillna("Unknown")
 
-# Remove rows missing essential information
-df = df.dropna(
-    subset=["order_date", "quantity_sold", "unit_price"]
+# Standardize product categories
+df["product_category"] = (
+    df["product_category"].str.strip().str.title()
 )
 
-# Remove invalid quantities and prices
-df = df[df["quantity_sold"] > 0]
-df = df[df["unit_price"] > 0]
+# Correct spelling errors
+df["product_category"] = df["product_category"].replace({
+    "Electronix": "Electronics",
+    "Furnitu Re": "Furniture"
+})
 
-# Investigate extreme quantities
-print("\nHighest quantities:")
-print(df["quantity_sold"].value_counts().sort_index().tail(15))
+# Remove duplicate rows
+df = df.drop_duplicates().copy()
 
-# Display cleaning results
 print("\nCleaned shape:", df.shape)
 
 print("\nRemaining missing values:")
@@ -88,32 +109,8 @@ print(df.isna().sum())
 print("\nCleaned data types:")
 print(df.dtypes)
 
-print("\nCleaned descriptive statistics:")
-print(df.describe())
+print("\nCleaned product categories:")
+print(df["product_category"].value_counts())
 
-#I will leave the extreme quantity of 9,999 in the dataset for now, as it may be a valid bulk order.
-# running these codes above I removed 394 rows, fixed the data types, and deleted all missing values.
-# now I am going to figure out the extreme values to see if there just bulk orders.
-
-# Remove extreme quantity outliers
-df = df[df["quantity_sold"] != 9999].copy()
-
-# Calculate revenue for each transaction
-df["revenue"] = df["unit_price"] * df["quantity_sold"]
-
-# Display final dataset information
-print("\nFinal cleaned shape:", df.shape)
-
-print("\nTotal revenue:")
-print(f"${df['revenue'].sum():,.2f}")
-
-print("\nAverage transaction revenue:")
-print(f"${df['revenue'].mean():,.2f}")
-
-print("\nFinal descriptive statistics:")
-print(df.describe())
-
-# Save cleaned dataset
-df.to_csv("data/clean_data.csv", index=False)
-
-print("\nCleaned dataset saved successfully!")
+print("\nCleaned quantity statistics:")
+print(df["quantity_sold"].describe())
