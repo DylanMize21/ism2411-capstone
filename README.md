@@ -1,4 +1,5 @@
 # Ism2411-capstone
+[Capstone video!!!] [https://youtu.be/oxhrrChmNGY?si=_3QDe5YpfjV5-J3i]
 Author: Dylan Mize
 Course: ISM2411
 Date: December 6, 2026
@@ -18,3 +19,9 @@ remaining after data cleaning.
 3. Install the required packages: `python3 -m pip install pandas matplotlib seaborn`
 4. Run the script: `python3 capstone_dylan.py`
 5. View the generated charts in `charts/` and the cleaned dataset in `data/clean_data.csv`.
+
+
+
+## AI Disclosure 
+
+ChatGPT was used to assist with debugging, and understanding some Python code as well as looking up pandas.
