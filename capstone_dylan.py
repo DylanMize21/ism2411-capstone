@@ -7,6 +7,7 @@
 # 1. Which product category generates the most revenue?
 # 2. Which region generates the most revenue?
 # 3. How does monthly revenue change throughout 2025?
+# 4. Which customer segment generates the most revenue?
 
 # AI Disclosure:
 # ChatGPT was used to assist with writing, organizing,
@@ -295,6 +296,49 @@ plt.close()
 # Revenue generally increased throughout 2025,
 # with the strongest sales occurring in the fourth quarter.
 
+#-- Business question 4: which customer generated the most revenue?---
+
+# Group transactions by customer segment and calculate
+# total revenue to compare customer purchasing behavior.
+segment_revenue = (
+    df.groupby("customer_segment")["revenue"]
+    .sum()
+    .sort_values(ascending=False)
+)
+
+# Display customer segment revenue from highest to lowest.
+print("\nRevenue by customer segment:")
+print(segment_revenue.round(2))
+
+# Create a bar chart to compare revenue across
+# the different customer segments.
+plt.figure(figsize=(10, 6))
+
+sns.barplot(
+    x=segment_revenue.index,
+    y=segment_revenue.values,
+    color="purple"
+)
+
+# Add a descriptive title and axis labels.
+plt.title("Total Revenue by Customer Segment")
+plt.xlabel("Customer Segment")
+plt.ylabel("Revenue ($)")
+
+# Format the revenue axis and prevent clipped labels.
+plt.ticklabel_format(style="plain", axis="y")
+plt.tight_layout()
+
+# Save the chart for the final capstone report.
+plt.savefig(
+    "charts/segment_revenue.png",
+    dpi=150,
+    bbox_inches="tight"
+)
+
+plt.close()
+
+# Findings: Corporate customers generate the most revenue, accounting for approximately 48.1% of total sales revenue.
 
 # 8. ---Save clean data---
 # Save the cleaned dataset with the derived columns
