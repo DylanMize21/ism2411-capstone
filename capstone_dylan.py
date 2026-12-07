@@ -10,8 +10,8 @@
 # 4. Which customer segment generates the most revenue?
 
 # AI Disclosure:
-# ChatGPT was used to assist with writing, organizing,
-# debugging, and understanding the Python code.
+## AI Disclosure 
+#ChatGPT was used to assist with debugging, and understanding some Python code as well as looking up pandas.
 
 import pandas as pd
 import matplotlib.pyplot as plt
