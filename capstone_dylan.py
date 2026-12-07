@@ -179,9 +179,6 @@ plt.ticklabel_format(style="plain", axis="y")
 plt.xticks(rotation=30)
 plt.tight_layout()
 
-plt.savefig("charts/category_revenue.png", dpi=150)
-plt.close()
-
 plt.savefig("charts/category_revenue.png", dpi=150, bbox_inches="tight")
 plt.close()
 
@@ -224,9 +221,6 @@ plt.ticklabel_format(style="plain", axis="y")
 plt.tight_layout()
 
 # Save the chart for the final capstone report.
-plt.savefig("charts/region_revenue.png", dpi=150)
-plt.close()
-
 plt.savefig("charts/region_revenue.png", dpi=150, bbox_inches="tight")
 plt.close()
 
@@ -283,9 +277,6 @@ plt.grid(alpha=0.3)
 plt.tight_layout()
 
 # Save the chart for the final capstone report.
-plt.savefig("charts/monthly_revenue.png", dpi=150)
-plt.close()
-
 plt.savefig("charts/monthly_revenue.png", dpi=150, bbox_inches="tight")
 plt.close()
 # Finding:
