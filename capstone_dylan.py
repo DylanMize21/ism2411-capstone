@@ -181,6 +181,9 @@ plt.tight_layout()
 plt.savefig("charts/category_revenue.png", dpi=150)
 plt.close()
 
+plt.savefig("charts/category_revenue.png", dpi=150, bbox_inches="tight")
+plt.close()
+
 # Findning: Electronics generates the most revenue, followed by furniture and appliances. 
 # $814,954.27 accounting for approximately 40% of total revenue.
 # total revenue. Electronics genreated more than twice.
@@ -221,6 +224,9 @@ plt.tight_layout()
 
 # Save the chart for the final capstone report.
 plt.savefig("charts/region_revenue.png", dpi=150)
+plt.close()
+
+plt.savefig("charts/region_revenue.png", dpi=150, bbox_inches="tight")
 plt.close()
 
 # Finding:
@@ -279,5 +285,21 @@ plt.tight_layout()
 plt.savefig("charts/monthly_revenue.png", dpi=150)
 plt.close()
 
+plt.savefig("charts/monthly_revenue.png", dpi=150, bbox_inches="tight")
+plt.close()
 # Finding:
-# To be completed after reviewing monthly revenue.
+# November generated the highest monthly revenue at
+# $214,346.35, while January generated the lowest
+# revenue at $122,282.72. November's revenue was
+# approximately 75.3% higher than January's.
+# Revenue generally increased throughout 2025,
+# with the strongest sales occurring in the fourth quarter.
+
+
+# 8. ---Save clean data---
+# Save the cleaned dataset with the derived columns
+# so it can be reused without repeating data cleaning.
+df.to_csv("data/clean_data.csv", index=False)
+
+print("\nFinal dataset shape:", df.shape)
+print("Cleaned dataset saved successfully!")
